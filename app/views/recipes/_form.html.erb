@@ -1,0 +1,49 @@
+<%= form_with(model: recipe, class: "card") do |form| %>
+  <div class="card-body">
+    <% if recipe.errors.any? %>
+      <div class="alert alert-danger">
+        <h5 class="alert-heading mb-2"><%= pluralize(recipe.errors.count, "error") %> impidieron guardar:</h5>
+        <ul class="mb-0">
+          <% recipe.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= form.label :title, "Title", class: "form-label" %>
+      <%= form.text_field :title, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :cook_time, "Cook time (minutes)", class: "form-label" %>
+      <%= form.number_field :cook_time, class: "form-control", min: 0, step: 1 %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :difficulty, "Difficulty", class: "form-label" %>
+      <%= form.select :difficulty, Recipe::DIFFICULTIES, { prompt: "Select difficulty" }, class: "form-select" %>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="mb-3">
+      <%= form.label :ingredients_text, "Ingredients", class: "form-label" %>
+      <%= form.text_area :ingredients_text, class: "form-control", rows: 6%>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :steps_text, "Steps", class: "form-label" %>
+      <%= form.text_area :steps_text, class: "form-control", rows: 8 %>
+    </div>
+
+    <div class="d-flex gap-2">
+      <%= form.submit (recipe.new_record? ? "Create recipe" : "Update recipe"), class: "btn btn-primary" %>
+      <%= link_to "Cancel", (recipe.new_record? ? recipes_path : recipe_path(recipe)), class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  
+<% end %>
+

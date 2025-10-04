@@ -1,0 +1,49 @@
+<!-- full details of a recipe, including text instructions-->
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0"><%= @recipe.title %></h1>
+  <div class="d-flex gap-2">
+    <%= link_to "Edit", edit_recipe_path(@recipe), class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete",
+              @recipe,              
+              method: :delete,
+              form: { data: { turbo_confirm: "¿Eliminar esta receta?" } },
+              class: "btn btn-outline-danger" %>
+
+    <%= link_to "Back", recipes_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+
+<% color = { "Easy"=>"success", "Medium"=>"warning", "Hard"=>"danger" }[@recipe.difficulty] || "secondary" %>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">Summary</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Cook time</span>
+          <strong><%= @recipe.cook_time %> min</strong>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Difficulty</span>
+          <span class="badge text-bg-<%= color %>"><%= @recipe.difficulty %></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <div class="card">
+      <div class="card-header">Instructions</div>
+      <div class="card-body">
+        <% if @recipe.instructions.present? %>
+          <%= @recipe.instructions %>
+        <% else %>
+          <p class="text-muted mb-0">No instructions yet.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

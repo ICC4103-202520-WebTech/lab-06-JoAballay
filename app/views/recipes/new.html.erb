@@ -1,0 +1,9 @@
+
+<!-- formulario New recipe -->
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">New Recipe</h1>
+  <%= link_to "Back", recipes_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<%= render "form", recipe: @recipe %>

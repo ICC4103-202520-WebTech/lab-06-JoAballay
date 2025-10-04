@@ -1,0 +1,16 @@
+<!-- Listar todas las recetas (titulo, cook time and difficulty)-->
+
+<% if @recipes.any? %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% @recipes.each do |recipe| %>
+      <div class="col">
+        <%= render "card", recipe: recipe %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="border rounded p-5 text-center text-muted">
+    <p class="mb-3">No recipes yet.</p>
+    <%= link_to "Create your first recipe", new_recipe_path, class: "btn btn-primary" %>
+  </div>
+<% end %>
